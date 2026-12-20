@@ -52,7 +52,7 @@ let startTime = performance.now();
 
 /* ---------- Canvas sizing ---------- */
 function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  DPR = Math.min(window.devicePixelRatio || 1, W < 640 ? 1.25 : 1.75);
   W = window.innerWidth;
   H = window.innerHeight;
   canvas.width = W * DPR;
@@ -76,7 +76,7 @@ function heartPoint() {
 }
 
 function buildParticles() {
-  const count = W < 640 ? 320 : 460;
+  const count = W < 640 ? 210 : 380;
   particles = [];
   for (let i = 0; i < count; i++) {
     const target = heartPoint();
@@ -114,7 +114,7 @@ function drawSparkle(x, y, size, alpha) {
   ctx.globalAlpha = alpha;
   ctx.fillStyle = "#fff";
   ctx.shadowColor = "rgba(255,200,225,0.9)";
-  ctx.shadowBlur = 6;
+  ctx.shadowBlur = W < 640 ? 0 : 6;
   ctx.beginPath();
   ctx.moveTo(x, y - size * 3);
   ctx.quadraticCurveTo(x, y, x + size * 3, y);
@@ -131,7 +131,7 @@ function drawMiniHeart(x, y, size, alpha, color) {
   ctx.globalAlpha = alpha;
   ctx.fillStyle = color;
   ctx.shadowColor = "rgba(255,80,150,0.8)";
-  ctx.shadowBlur = 8;
+  ctx.shadowBlur = W < 640 ? 0 : 8;
   ctx.beginPath();
   ctx.moveTo(x, y + size * 0.9);
   ctx.bezierCurveTo(x - size * 1.4, y, x - size * 0.7, y - size * 1.1, x, y - size * 0.35);
@@ -203,7 +203,7 @@ function frame(now) {
     ctx.font = `600 ${p.size}px "Segoe UI", Tahoma, Arial, sans-serif`;
     ctx.fillStyle = p.color;
     ctx.shadowColor = "rgba(255,70,140,0.85)";
-    ctx.shadowBlur = 9;
+    ctx.shadowBlur = W < 640 ? 0 : 9;
     ctx.fillText(p.text, p.sx, p.sy);
     ctx.restore();
   }
@@ -262,7 +262,7 @@ canvas.addEventListener("pointercancel", () => { dragging = false; });
 window.addEventListener("resize", () => {
   const oldCount = particles.length;
   resize();
-  if (Math.abs(oldCount - (W < 640 ? 320 : 460)) > 0) buildParticles();
+  if (Math.abs(oldCount - (W < 640 ? 210 : 380)) > 0) buildParticles();
 });
 
 resize();
