@@ -1,0 +1,66 @@
+/* Love Heart — full-screen black stage for the canvas animation */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none; /* let pointer events handle drags on mobile */
+}
+
+#scene:active {
+  cursor: grabbing;
+}
+
+/* Small hint at the top, fades away after a few seconds */
+.hint {
+  position: fixed;
+  top: 18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255, 182, 213, 0.75);
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+  animation: hint-fade 1.2s ease 6s forwards;
+}
+
+@keyframes hint-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Rights line at the bottom */
+.credit {
+  position: fixed;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255, 182, 213, 0.55);
+  font-size: 13px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
