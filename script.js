@@ -58,7 +58,7 @@ function resize() {
   canvas.width = W * DPR;
   canvas.height = H * DPR;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  heartScale = Math.min(W, H) * 0.021;
+  heartScale = Math.min(W, H) * (W < 640 ? 0.030 : 0.021);
   buildSparkles();
 }
 
@@ -76,7 +76,7 @@ function heartPoint() {
 }
 
 function buildParticles() {
-  const count = W < 640 ? 210 : 380;
+  const count = W < 640 ? 170 : 380;
   particles = [];
   for (let i = 0; i < count; i++) {
     const target = heartPoint();
@@ -188,7 +188,7 @@ function frame(now) {
       color: p.color,
       sx: cx + rx * heartScale * beat * perspective,
       sy: cy + y * heartScale * beat * perspective,
-      size: Math.max(6, 12.5 * perspective * (heartScale / 9)),
+      size: Math.max(5, (W < 640 ? 8.5 : 12.5) * perspective * (heartScale / 9)),
       alpha: Math.min(1, intro * (0.35 + perspective * 0.75)),
       depth: rz
     });
