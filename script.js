@@ -76,7 +76,7 @@ function heartPoint() {
 }
 
 function buildParticles() {
-  const count = W < 640 ? 170 : 380;
+  const count = W < 640 ? 300 : 460;
   particles = [];
   for (let i = 0; i < count; i++) {
     const target = heartPoint();
@@ -188,7 +188,7 @@ function frame(now) {
       color: p.color,
       sx: cx + rx * heartScale * beat * perspective,
       sy: cy + y * heartScale * beat * perspective,
-      size: Math.max(5, (W < 640 ? 8.5 : 12.5) * perspective * (heartScale / 9)),
+      size: Math.max(6, 11 * perspective * (heartScale / 9)),
       alpha: Math.min(1, intro * (0.35 + perspective * 0.75)),
       depth: rz
     });
